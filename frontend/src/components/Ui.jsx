@@ -1,5 +1,5 @@
 ﻿export function Badge({ children, tone = 'neutral' }) {
-  return <span className={`badge badge-${tone}`}>{children}</span>;
+  return <span className={`badge badge-${tone}`}><i aria-hidden="true" />{children}</span>;
 }
 
 export function SimulationNotice() {
@@ -10,9 +10,9 @@ export function SimulationNotice() {
   );
 }
 
-export function KpiCard({ label, value, detail }) {
+export function KpiCard({ label, value, detail, tone = 'neutral' }) {
   return (
-    <article className="kpi-card">
+    <article className={`kpi-card kpi-${tone}`}>
       <span>{label}</span>
       <strong>{value}</strong>
       {detail ? <small>{detail}</small> : null}
