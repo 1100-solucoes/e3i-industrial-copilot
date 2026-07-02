@@ -2,27 +2,19 @@
 
 ## 1. Nome do projeto
 
-**E3I Industrial Copilot**
-
-Protótipo acadêmico de suporte a diagnóstico de falhas e gestão de manutenção industrial, desenvolvido com backend em FastAPI, frontend em React + Vite e dados simulados.
+**E3I Industrial Copilot** é um protótipo acadêmico de suporte a diagnóstico de falhas e gestão de manutenção industrial, com backend em FastAPI, frontend em React + Vite e dados simulados.
 
 ## 2. Visão geral
 
-O E3I Industrial Copilot é uma aplicação web voltada para o contexto de manutenção e operação fabril. O sistema permite registrar ocorrências de falha, consultar histórico, visualizar recorrências, gerar diagnósticos simulados, criar ordens de manutenção mockadas, acessar uma base de conhecimento industrial e gerar relatórios executivos simulados.
-
-Este projeto foi desenvolvido para uma avaliação intermediária de IA Generativa. A proposta é demonstrar como uma aplicação poderia ser preparada para uso futuro de IA generativa, sem integrar nenhum modelo real nesta etapa.
+A aplicação foi construída para uma avaliação intermediária de IA Generativa. O objetivo é demonstrar uma solução web preparada para evolução futura, mas sem integrar qualquer LLM, API externa de IA, embeddings ou mecanismo real de RAG nesta etapa.
 
 ## 3. Problema industrial escolhido
 
-Em ambientes industriais, falhas em equipamentos podem causar paradas não planejadas, perda de produtividade, atrasos operacionais e dificuldade de diagnóstico. Técnicos de manutenção muitas vezes precisam registrar sintomas, consultar histórico, avaliar recorrência, abrir ordens de manutenção e comunicar impactos para supervisores de forma rápida e estruturada.
-
-O problema escolhido foi o apoio ao diagnóstico e à organização de informações de manutenção para reduzir dispersão de dados e melhorar a tomada de decisão inicial.
+Em ambientes industriais, falhas em máquinas causam paradas não planejadas, perda de produtividade e dificuldade de diagnóstico. Técnicos precisam registrar sintomas, consultar histórico, identificar recorrência, gerar ordens de manutenção e comunicar impacto operacional com rapidez.
 
 ## 4. Solução proposta
 
-A solução proposta é um protótipo funcional de copilot industrial, com interface profissional para técnicos, supervisores e equipes de manutenção.
-
-A aplicação centraliza informações de falhas, apresenta indicadores operacionais, permite criar ocorrências, simula diagnósticos preliminares e organiza relatórios executivos. Onde uma IA generativa poderia atuar futuramente, o sistema usa respostas mockadas e regras simples.
+O projeto entrega um protótipo funcional de copilot industrial para centralizar ocorrências, simular diagnósticos, organizar recorrências, gerar ordens de manutenção mockadas e produzir relatórios executivos. Onde uma IA generativa seria usada no futuro, o sistema exibe respostas simuladas e deixa isso explícito na interface.
 
 ## 5. Público-alvo
 
@@ -30,39 +22,27 @@ A aplicação centraliza informações de falhas, apresenta indicadores operacio
 - Supervisores de manutenção.
 - Analistas de confiabilidade.
 - Coordenadores de operação fabril.
-- Equipes acadêmicas avaliando o uso de IA generativa em processos industriais.
+- Avaliadores acadêmicos de aplicações com IA generativa.
 
 ## 6. Funcionalidades implementadas
 
-- Dashboard industrial com KPIs, impacto por setor, equipamentos críticos e falhas recentes.
-- Cadastro de nova ocorrência com equipamento, setor, sintoma, prioridade, técnico, impacto e tempo parado.
+- Dashboard industrial com KPIs, criticidade e equipamentos críticos.
+- Cadastro de nova ocorrência com dados operacionais relevantes.
 - Diagnóstico preliminar simulado a partir de uma ocorrência.
-- Histórico de falhas com filtros por setor, equipamento, criticidade e status.
+- Histórico de falhas com filtros.
 - Análise de recorrência com grupos de falhas semelhantes.
-- Geração mockada de ordem de manutenção com checklist de inspeção.
-- Base de conhecimento industrial com artigos técnicos simulados e busca por palavra-chave.
-- Relatório executivo simulado com visão gerencial e visão técnica.
-- Tela sobre o projeto, explicitando o caráter acadêmico e a ausência de IA real.
-- Consumo da API FastAPI pelo frontend.
-- Fallback local no frontend quando a API não está disponível.
+- Ordem de manutenção simulada com checklist de inspeção.
+- Base de conhecimento industrial com artigos simulados.
+- Relatório técnico e executivo com visões separadas.
+- Tela sobre o projeto com transparência sobre o uso de mock.
+- API REST em FastAPI com CORS configurável.
+- Frontend React + Vite com fallback local quando a API não está disponível.
 
 ## 7. Como a IA generativa seria integrada futuramente
 
-Nesta versão, nenhuma IA generativa real foi integrada. Em uma evolução futura, IA generativa poderia ser usada para:
-
-- Interpretar descrições livres de sintomas registradas por técnicos.
-- Sugerir causas prováveis com base em histórico e base técnica.
-- Gerar resumos automáticos de ocorrências.
-- Identificar padrões de recorrência com linguagem natural.
-- Sugerir ações de manutenção e peças possivelmente afetadas.
-- Gerar relatórios técnicos e executivos automaticamente.
-- Realizar busca semântica na base de conhecimento industrial.
-
-Essas funcionalidades exigiriam avaliação de segurança, rastreabilidade, validação técnica e controle de responsabilidade, especialmente por se tratar de contexto industrial.
+Nesta versão, nenhuma IA generativa real foi integrada. Em uma evolução futura, a IA poderia apoiar interpretação de sintomas em linguagem natural, sugestão de causas prováveis, resumo automático de ocorrências, análise de recorrência semântica, geração de relatórios e busca inteligente na base de conhecimento. Essa etapa exigiria governança, validação técnica e rastreabilidade.
 
 ## 8. Arquitetura da solução
-
-A aplicação segue uma arquitetura simples de protótipo web:
 
 ```text
 Frontend React + Vite
@@ -71,27 +51,27 @@ Frontend React + Vite
         v
 Backend FastAPI
         |
-        | SQLite local / dados mockados
+        | SQLite local + dados mockados
         v
-Camada de dados simulados
+Camada de simulação industrial
 ```
 
-O backend expõe endpoints REST. O frontend consome esses endpoints e, caso a API não esteja disponível, usa dados locais de fallback para manter a demonstração funcional.
+O backend expõe endpoints REST e o frontend consome esses recursos via `VITE_API_BASE_URL`. Se a API estiver indisponível, o frontend usa fallback local para manter a demonstração funcional.
 
 ## 9. Tecnologias utilizadas
 
-- **Python**
-- **FastAPI**
-- **Uvicorn**
-- **SQLite**
-- **React**
-- **Vite**
-- **JavaScript**
-- **Lucide React**
-- **Git**
-- **Node.js / npm**
+- Python
+- FastAPI
+- Uvicorn
+- SQLite
+- React
+- Vite
+- JavaScript
+- Lucide React
+- Node.js / npm
+- Git
 
-Não foram utilizados LLMs, APIs externas de IA, LangChain, embeddings ou serviços generativos reais.
+Não foram utilizados LLMs, APIs externas de IA, LangChain, LlamaIndex, embeddings ou RAG real.
 
 ## 10. Estrutura de pastas
 
@@ -112,6 +92,7 @@ e3i-industrial-copilot/
         reports.py
         knowledge_base.py
     requirements.txt
+    runtime.txt
     README_BACKEND.md
   frontend/
     src/
@@ -123,10 +104,12 @@ e3i-industrial-copilot/
       main.jsx
     package.json
     vite.config.js
+    vercel.json
   docs/
     prompts-utilizados.md
     decisoes-tecnicas.md
     evidencias-uso-codex.md
+  render.yaml
   README.md
   .gitignore
   LICENSE
@@ -144,23 +127,16 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-API local:
+Se a porta 8000 estiver indisponível no Windows:
 
-```text
-http://127.0.0.1:8000
+```powershell
+uvicorn app.main:app --reload --port 8010
 ```
 
-Swagger:
+Endpoints locais:
 
-```text
-http://127.0.0.1:8000/docs
-```
-
-Health check:
-
-```text
-http://127.0.0.1:8000/api/health
-```
+- `http://127.0.0.1:8000/api/health`
+- `http://127.0.0.1:8000/docs`
 
 ### Frontend
 
@@ -170,89 +146,113 @@ npm install
 npm run dev
 ```
 
-Aplicação local:
+A aplicação local fica em `http://127.0.0.1:5173`.
+
+## 12. Deploy no Render e na Vercel
+
+### Backend no Render
+
+Configuração recomendada para o serviço web do backend:
+
+- `Root Directory`: `backend`
+- `Build Command`: `pip install -r requirements.txt`
+- `Start Command`: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+
+Variável de ambiente:
+
+- `ALLOWED_ORIGINS=https://seu-projeto.vercel.app,http://localhost:5173`
+
+### Frontend na Vercel
+
+Configuração recomendada para o frontend:
+
+- `Root Directory`: `frontend`
+- `Build Command`: `npm run build`
+- `Output Directory`: `dist`
+
+Variável de ambiente:
+
+- `VITE_API_BASE_URL=https://sua-api-no-render.onrender.com`
+
+## 13. Endpoint público
+
+Quando publicado, o endpoint principal da API deve ser algo como:
 
 ```text
-http://127.0.0.1:5173
+https://sua-api-no-render.onrender.com/api/health
 ```
 
-## 12. Como acessar o endpoint público
+O frontend publicado na Vercel deve apontar para essa URL via `VITE_API_BASE_URL`. Em ambiente local, o fallback continua sendo `http://localhost:8000` para manter a demonstração funcional.
 
-Até esta etapa, o projeto foi preparado e testado localmente. O endpoint principal da API em ambiente local é:
+## 14. Prompts usados com o Codex
 
-```text
-GET http://127.0.0.1:8000/api/health
-```
-
-Para uma publicação futura, a API poderia ser hospedada em serviços como Render, Railway, Fly.io ou Azure App Service. O frontend poderia ser publicado em Vercel, Netlify ou serviço equivalente. Nesta entrega intermediária, não há endpoint público hospedado em nuvem.
-
-## 13. Prompts usados com o Codex
-
-Os principais prompts utilizados envolveram:
+Principais prompts utilizados:
 
 - Criação da especificação inicial do projeto.
 - Definição da arquitetura de pastas.
-- Implementação da base FastAPI e React + Vite.
-- Implementação de APIs mockadas industriais.
-- Implementação das telas obrigatórias do frontend.
-- Revisão visual como produto SaaS B2B industrial.
-- Documentação das evidências de uso do Codex.
+- Criação da base FastAPI e React + Vite.
+- Implementação de APIs mockadas para manutenção industrial.
+- Construção das telas obrigatórias do frontend.
+- Revisões de UX para um produto SaaS industrial.
+- Registro de evidências de uso do Codex.
+- Preparação para deploy em Render e Vercel.
 
-A lista detalhada está registrada em:
+## 15. O que funcionou bem no uso do agente
 
-```text
-docs/evidencias-uso-codex.md
-```
+- Transformação rápida de requisitos textuais em estrutura funcional.
+- Geração consistente de endpoints mockados.
+- Evolução incremental da interface com foco industrial.
+- Manutenção explícita da regra de não integrar IA real.
+- Organização do protótipo em entregas pequenas e verificáveis.
 
-## 14. O que funcionou bem no uso do agente
+## 16. O que não funcionou
 
-- O Codex ajudou a transformar requisitos textuais em estrutura de projeto.
-- A geração inicial de backend e frontend acelerou a criação do protótipo.
-- A criação de endpoints mockados foi rápida e consistente.
-- A interface evoluiu incrementalmente a partir de revisões de UX.
-- O agente ajudou a manter a regra de não integrar IA real.
-- O uso de commits incrementais facilitou rastrear a evolução do projeto.
+- Algumas estruturas iniciais precisaram ser ajustadas para seguir a árvore exigida.
+- O ambiente local apresentou restrições de permissão em alguns comandos.
+- O `npm` não estava disponível inicialmente e exigiu instalação manual do Node.js.
+- O Vite apresentou erro de permissão em execução não elevada em parte dos testes.
+- Foi necessário revisar manualmente arquivos gerados e caches para evitar inclusão indevida no Git.
 
-## 15. O que não funcionou
+## 17. Intervenções manuais realizadas
 
-- Algumas estruturas iniciais precisaram ser ajustadas para seguir exatamente a árvore exigida na avaliação.
-- O ambiente local apresentou problemas com permissões, especialmente no `venv`, no Codex CLI local e no Vite.
-- O `npm` não estava disponível inicialmente, exigindo instalação do Node.js.
-- O Vite apresentou erro `spawn EPERM` em execução sem permissão elevada.
-- Foi necessário revisar manualmente se arquivos gerados, caches e dependências não seriam adicionados ao Git indevidamente.
+- Ajuste da estrutura do projeto para cumprir o formato solicitado.
+- Correção do ambiente virtual Python quando necessário.
+- Instalação e ajuste do Node.js no ambiente local.
+- Configuração do `.gitignore` para `.venv`, `node_modules`, `dist` e SQLite local.
+- Validação manual dos endpoints principais.
+- Revisão de documentação para manter tom acadêmico e honesto.
 
-## 16. Intervenções manuais realizadas
+## 18. Limitações de persistência do SQLite em ambiente gratuito
 
-- Ajuste da estrutura de diretórios para cumprir o formato solicitado.
-- Correção do ambiente virtual Python quando o `ensurepip` falhou.
-- Instalação do Node.js via Chocolatey.
-- Ajuste temporário do PATH para reconhecer `node` e `npm`.
-- Configuração do `.gitignore` para ignorar `node_modules`, `dist`, `.venv`, SQLite local e cache npm.
-- Execução manual de testes de build e endpoints.
-- Revisão do conteúdo documental para manter tom acadêmico e honesto.
+O SQLite foi usado para simular persistência local e demonstrar a estrutura da aplicação. Em hospedagem gratuita, há limitações importantes:
 
-## 17. Limitações do protótipo
+- O sistema de arquivos pode ser efêmero e perder dados após reinicializações.
+- O SQLite não é ideal para concorrência intensa ou múltiplas instâncias.
+- Parte dos dados permanece mockada em memória para preservar a demonstração.
+- Em uma versão produtiva, o cenário mais adequado seria migrar para PostgreSQL gerenciado.
 
-- Os diagnósticos são simulados e não devem ser usados para tomada de decisão real em ambiente industrial.
-- Não há autenticação, autorização ou controle de perfis de usuário.
-- O banco SQLite está preparado localmente, mas parte dos dados ainda é mockada em memória.
-- Não há integração com sistemas industriais reais, sensores, SCADA, MES, ERP ou CMMS.
-- Não há persistência completa de todos os fluxos simulados.
-- Não há IA generativa real integrada.
-- A análise de recorrência é simplificada e baseada em dados simulados.
-- O frontend foi pensado para demonstração acadêmica, não para operação produtiva.
+## 19. Como validar a aplicação publicada
 
-## 18. Próximos passos
+Após o deploy, valide a aplicação da seguinte forma:
 
-- Persistir incidentes, ordens e relatórios no SQLite.
-- Criar autenticação por perfil: técnico, supervisor e administrador.
-- Adicionar testes automatizados para backend e frontend.
-- Melhorar filtros, paginação e visualizações analíticas.
-- Criar exportação de relatórios em PDF.
-- Preparar deploy do backend e frontend em ambiente público.
-- Adicionar logs e rastreabilidade das ações.
-- Avaliar, em etapa futura, uma integração controlada com IA generativa, mantendo transparência, validação humana e limites de segurança.
+1. Abrir o frontend publicado na Vercel.
+2. Confirmar que o dashboard carrega corretamente.
+3. Verificar se o banner de status indica consumo da API.
+4. Abrir `GET /api/health` no Render e confirmar `status: ok`.
+5. Navegar por todas as telas obrigatórias.
+6. Criar uma ocorrência de teste e conferir a atualização do histórico.
+7. Validar que os diagnósticos continuam explicitamente marcados como simulados.
+8. Conferir os logs do Render e da Vercel para garantir que não há chamada real para IA.
+
+## 20. Próximos passos
+
+- Persistir incidentes, ordens e relatórios com mais consistência.
+- Adicionar autenticação por perfil.
+- Criar testes automatizados para backend e frontend.
+- Melhorar paginação e filtros analíticos.
+- Adicionar exportação de relatórios.
+- Evoluir a publicação com monitoramento e logs mais completos.
 
 ## Observação final
 
-Este projeto utiliza diagnósticos, relatórios e recomendações simuladas. Nenhuma API de IA, LLM, LangChain, embeddings ou modelo generativo real foi integrado ao sistema. O objetivo é demonstrar uma estrutura funcional e uma experiência de uso preparada para futura evolução com IA generativa, dentro dos limites da avaliação intermediária.
+Este projeto utiliza diagnósticos, relatórios e recomendações simuladas. Nenhuma API de IA, LLM, LangChain, embeddings ou modelo generativo real foi integrada. O objetivo é demonstrar uma estrutura funcional e preparada para futura evolução com IA generativa, dentro dos limites da avaliação intermediária.

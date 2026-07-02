@@ -1,32 +1,57 @@
 ﻿import { fallbackData } from '../data/mockData';
 
-export const apiBaseUrl = 'http://127.0.0.1:8000';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
-async function request(path, options = {}, fallback) {
+export async function apiGet(path) {
+  const response = await fetch(`${API_BASE_URL}${path}`);
+
+  if (!response.ok) {
+    throw new Error(`Erro ao buscar dados em ${path}`);
+  }
+
+  return response.json();
+}
+
+export async function apiPost(path, payload) {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Erro ao enviar dados para ${path}`);
+  }
+
+  return response.json();
+}
+
+async function withFallback(loader, fallback) {
   try {
-    const response = await fetch(`${apiBaseUrl}${path}`, {
-      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-      ...options,
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    return { data: await response.json(), source: 'api' };
+    const data = await loader();
+    return { data, source: 'api', baseUrl: API_BASE_URL };
   } catch (error) {
-    return { data: typeof fallback === 'function' ? fallback() : fallback, source: 'fallback', error: error.message };
+    return {
+      data: typeof fallback === 'function' ? fallback() : fallback,
+      source: 'fallback',
+      baseUrl: API_BASE_URL,
+      error: error instanceof Error ? error.message : String(error),
+    };
   }
 }
 
 export function getHealth() {
-  return request('/api/health', {}, fallbackData.health);
+  return withFallback(() => apiGet('/api/health'), fallbackData.health);
 }
 
 export function getDashboard() {
-  return request('/api/dashboard', {}, fallbackData.dashboard);
+  return withFallback(() => apiGet('/api/dashboard'), fallbackData.dashboard);
 }
 
 export function getIncidents() {
-  return request('/api/incidents', {}, fallbackData.incidents);
+  return withFallback(() => apiGet('/api/incidents'), fallbackData.incidents);
 }
 
 export function createIncident(payload) {
@@ -47,7 +72,8 @@ export function createIncident(payload) {
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   });
-  return request('/api/incidents', { method: 'POST', body: JSON.stringify(payload) }, fallback);
+
+  return withFallback(() => apiPost('/api/incidents', payload), fallback);
 }
 
 export function generateDiagnostic(payload) {
@@ -66,11 +92,12 @@ export function generateDiagnostic(payload) {
       estimated_repair_time_minutes: 120,
     },
   });
-  return request('/api/diagnostics/mock', { method: 'POST', body: JSON.stringify(payload) }, fallback);
+
+  return withFallback(() => apiPost('/api/diagnostics/mock', payload), fallback);
 }
 
 export function getRecurrenceGroups() {
-  return request('/api/recurrence/groups', {}, fallbackData.recurrence);
+  return withFallback(() => apiGet('/api/recurrence/groups'), fallbackData.recurrence);
 }
 
 export function createMaintenanceOrder(payload) {
@@ -90,7 +117,8 @@ export function createMaintenanceOrder(payload) {
       disclaimer: 'Ordem simulada gerada por regras mockadas, sem IA real.',
     },
   });
-  return request('/api/maintenance-orders/mock', { method: 'POST', body: JSON.stringify(payload) }, fallback);
+
+  return withFallback(() => apiPost('/api/maintenance-orders/mock', payload), fallback);
 }
 
 export function getExecutiveReport(incidentId) {
@@ -104,9 +132,10 @@ export function getExecutiveReport(incidentId) {
     recurrence_context: fallbackData.recurrence.groups.slice(0, 1),
     recommendations: ['priorizar avaliacao de seguranca', 'validar recorrencia no historico', 'gerar ordem de manutencao'],
   });
-  return request(`/api/reports/executive/${incidentId}`, {}, fallback);
+
+  return withFallback(() => apiGet(`/api/reports/executive/${incidentId}`), fallback);
 }
 
 export function getKnowledgeBase() {
-  return request('/api/knowledge-base', {}, fallbackData.knowledge);
+  return withFallback(() => apiGet('/api/knowledge-base'), fallbackData.knowledge);
 }
