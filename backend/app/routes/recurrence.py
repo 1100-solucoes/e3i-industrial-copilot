@@ -1,13 +1,14 @@
 ﻿from fastapi import APIRouter
 
+from app.mock_data import MOCK_RECURRENCE_GROUPS
+
 router = APIRouter()
 
 
-@router.get("/summary")
-def get_recurrence_summary() -> dict:
+@router.get("/groups")
+def list_recurrence_groups() -> dict:
     return {
-        "mode": "mock",
-        "top_machine": "Bomba Hidraulica BH-07",
-        "top_failure_type": "hidraulica",
-        "occurrences_last_30_days": 4,
+        "total_groups": len(MOCK_RECURRENCE_GROUPS),
+        "analysis_mode": "mocked-rule-based",
+        "groups": MOCK_RECURRENCE_GROUPS,
     }
